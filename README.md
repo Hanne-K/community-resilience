@@ -1,6 +1,6 @@
-# Variation in the sensitivity and resistance of Swedish freshwater communities
+# Resilience studies of freshwater communities in Sweden
 
-R code for the analyses, figures and tables in the article *"Variation in the sensitivity and resistance of Swedish freshwater communities"*.
+R code for the analyses, figures and tables in the associated article.
 
 The analysis uses long-term littoral benthic macroinvertebrate monitoring from Swedish lakes (autumn kick samples, five replicates per sampling event, 1995–2021). For each lake it fits a species abundance distribution (SAD) model with environmental stochasticity and derives **community sensitivity (z)** and **community resistance (I)**. It then relates these to ecological parameters (species richness and abundance), environmental parameters (total phosphorus, lake area, latitude) and the variance components of the SAD.
 
