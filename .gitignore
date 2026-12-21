@@ -54,23 +54,18 @@ src/*.o
 src/*.so
 src/*.dll
 
-# Ignore data files but retain folder structure
-data/*
-!data/processed/
-!data/raw/
+# Ignore data files, retain folder structure
+/data/*
+!/data/processed/
+!/data/raw/
+!/data/processed/.gitkeep
+!/data/raw/.gitkeep
 
-# Keep the folders in Git
-!data/processed/.gitkeep
-!data/raw/.gitkeep
-
-# 
-# Ignore results files but retain folder structure
-results/*
-!results/figures/
-!results/models/
-!results/tables/
-
-# Keep the folders in Git
-!results/figures/.gitkeep
-!results/models/.gitkeep
-!results/tables/.gitkeep
+# Ignore results files, retain folder structure
+/results/*
+!/results/figures/
+!/results/models/
+!/results/tables/
+!/results/figures/.gitkeep
+!/results/models/.gitkeep
+!/results/tables/.gitkeep
