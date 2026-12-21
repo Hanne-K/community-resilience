@@ -49,7 +49,7 @@ You can also run the scripts one by one in the order below, after running `code/
 ### 1 Data preparation (`code/1_data_prep/`)
 
 | Script | Input | Output | Purpose |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | `1_1_merge_replicates.R` | `data/raw/Inverts5reps1.xlsx`, `Inverts5reps2.xlsx`, `TaxaNameChanges.xlsx`, `data.rda` | `data/processed/Replicate_Abun_Final_v2.rda` | Merges the two raw replicate files (1995–2012 and 2013–2021), which have different structures and taxonomies. Keeps littoral autumn samples (Sep–Nov) only. Harmonises taxon names to the current nomenclature, removes zero/NA counts, corrects misspelled lake names and keeps only events that follow the five-replicate protocol. Lake IDs come from `data/raw/data.rda` (see [Lake IDs](#lake-ids)). |
 | `1_2_taxa_gbif.R` | `Replicate_Abun_Final_v2.rda` | `taxalist_rawdata.rda`, `Replicate_Abun_Final_occurrence_df_v2.rda` | Builds a taxon list, resolves species complexes and adds higher taxonomy manually where needed. Matches the names to the GBIF backbone taxonomy (`rgbif::name_backbone_checklist`) and joins the GBIF taxonomy to the occurrence data. **Needs internet access.** |
 | `1_3_taxa_selection.R` | `Replicate_Abun_Final_occurrence_df_v2.rda` | `data_v2.rda` | Keeps species-level records from ten arthropod orders: Araneae, Isopoda, Ephemeroptera, Amphipoda, Megaloptera, Coleoptera, Trichoptera, Odonata, Hemiptera and Plecoptera. |
@@ -61,14 +61,14 @@ All outputs go to `data/processed/`.
 ### 2 Estimation and lake covariates (`code/2_estimation/`)
 
 | Script | Input | Output | Purpose |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | `2_1_sad_models.R` | `data_countSum.rda` | `results/models/res_tbll_with_diagnostics_reduced_model.rda` | Fits one SAD model per lake. Extracts the variance components, records convergence diagnostics and computes z and I (see [Model](#model)). |
 | `2_2_lake_covariates.R` | `data_countSum.rda`, `data/raw/LakeInfo.csv`, `data/raw/tot_P/…`, results from 2_1 | `results/tables/lake_summary_SLU.xlsx`, `data/processed/data_tot_P_*.rda`, `lake_tot_P.rda`, `mapdata_v2.rda` | Adds lake coordinates, lake area and the EU lake ID. Imports and cleans total phosphorus (tot-P) data, averages them over depths per date, then computes the long-term mean and median per lake. Computes the relative variance components and mean abundance per species. `mapdata_v2.rda` is the lake-level table used by all figures and statistics. |
 
 ### 3 Main figures, tables and statistics (`code/3_main/`)
 
 | Script | Input | Output | Content |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | `fig_1_map.R` | `mapdata_v2.rda` | `results/figures/fig_1_map.jpg` | Fig. 1: map of the study lakes. |
 | `fig_2_sp_acc_curve.R` | `data_countSum.rda` | `results/figures/fig_2_sp_acc_curve_years.jpg` | Fig. 2: Species accumulation curve per lake, by number of years (`vegan::specaccum`). |
 | `fig_3_ecol_param.R` | `mapdata_v2.rda` | `results/figures/fig_3_ecol_param.jpg` | Fig. 3: relationships among richness, total abundance, mean abundance per species and total SAD variance. |
@@ -80,7 +80,7 @@ All outputs go to `data/processed/`.
 ### 4 Supplementary material (`code/4_supplementary/`)
 
 | Script | Input | Output | Content |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | `estimation_10_20_years.R` | `data_countSum.rda` | `results/models/res_tbll_suppl20.rda`, `res_tbll_suppl10.rda` (`suppl_table.rda`, see note) | Sensitivity to time-series length. Selects lakes sampled annually from 2002 to 2021 (20 years) and refits the models using both the full period and a random 10-year window per lake. A fixed random seed ensures reproducibility across runs. |
 | `fig_S_parameter_distr.R` | `mapdata_v2.rda` | `results/figures/fig_hist_z_I_variance.jpg`, `fig_correlation_z_I.jpg` | Distributions of z, I and the variance components, and the z–I correlation. |
 | `table_S1_1.R` | `mapdata_v2.rda` | `results/tables/table_S1_1.xlsx` | Table S1.1: lake-level information and estimates. |
@@ -96,7 +96,7 @@ All outputs go to `data/processed/`.
 These scripts are not part of the pipeline and `run_all.R` does not run them.
 
 | Script | Purpose |
-|------------------------------------|------------------------------------|
+|----|----|
 | `taxa_exploration.R` | Taxonomic resolution per phylum and order, and over time. Supports restricting the data to Arthropoda and excluding Diptera. |
 | `data_exploration.R` | Abundance distribution and inspection of the extreme counts removed in `1_4_remove_outliers.R`. |
 | `data_prep_v1.R` | Produces `data/raw/data.rda` from an earlier data version (see [Lake IDs](#lake-ids)). |
@@ -119,7 +119,7 @@ family = truncated_poisson(link = "log")
 The estimated parameters are back-transformed to:
 
 | Parameter | Meaning |
-|------------------------------------|------------------------------------|
+|----|----|
 | `beta_0` | Intercept (mean log abundance) |
 | `sigma_s2` | Variance of species-specific responses to environmental variation |
 | `T_R` | Return time to equilibrium of the species-specific process |
@@ -143,7 +143,7 @@ Other lake-level variables: `n_year` (years sampled), `n_samples` (sampling even
 All input files go in `data/raw/`. All input data used in the analyses are available through Zenodo at [DOI], along with information on their original sources, appropriate citations, and applicable licences.
 
 | File | Content | Source |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | `Inverts5reps1.xlsx` | Replicate kick-sample counts 1995–2012 | Swedish national lake monitoring programme, benthic macroinvertebrates (SLU) |
 | `Inverts5reps2.xlsx` | Replicate kick-sample counts 2013–2021 | As above |
 | `TaxaNameChanges.xlsx` | Old-to-new taxon name mapping (Dyntaxa) | Data provider |
